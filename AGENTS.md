@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Backend reads happen in the browser (the FastAPI server runs on the operator's machine), through the hooks in `src/hooks/use-roadguard.ts`; never from loaders or server functions. Why: the hosted server cannot reach localhost.
+- Every backend path lives in `ENDPOINTS` in `src/lib/api-config.ts`; `null` means not implemented and must render a Coming Soon state with no request. Why: the user forbids invented routes and fake data.
+- Normalizers in `src/lib/api.ts` return `null` for missing fields, never a default number. Why: a 0 would read as a real detection count.
